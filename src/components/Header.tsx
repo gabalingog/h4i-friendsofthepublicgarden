@@ -37,28 +37,29 @@ export default function Header({
             <div className="brand-sub">Photo Library Portal</div>
           </div>
         </div>
-        <span className="header-mode">{staff ? 'Staff View' : 'Public Portal'}</span>
+
+        <button
+          className="nav-pill switch"
+          onClick={() => onNavigate(staff ? 'browse' : 'staff-dashboard')}
+        >
+          {staff ? '→ Public View' : '→ Staff Login'}
+        </button>
       </div>
 
-      <div className="nav">
-        {nav.map(({ label, view }) => (
-          <button
-            key={view}
-            onClick={() => onNavigate(view)}
-            className={currentView === view ? 'nav-pill active' : 'nav-pill'}
-          >
-            {label}
-          </button>
-        ))}
-        <div className="nav-spacer">
-          <button
-            className="nav-pill switch"
-            onClick={() => onNavigate(staff ? 'browse' : 'staff-dashboard')}
-          >
-            {staff ? '→ Public View' : '→ Staff Login'}
-          </button>
+      {/* Pill row: public portal only */}
+      {!staff && (
+        <div className="nav">
+          {nav.map(({ label, view }) => (
+            <button
+              key={view}
+              onClick={() => onNavigate(view)}
+              className={currentView === view ? 'nav-pill active' : 'nav-pill'}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-      </div>
+      )}
     </header>
   )
 }

@@ -3,14 +3,11 @@ import './styles/review_queue.css'
 import TagChip from './components/TagChip'
 import { PHOTOS, unsplashUrl } from './data/mock_data'
 
+const photo = PHOTOS[0]
+
 const METADATA = [
-  ['Uploaded', 'May 3, 2024 — 7:14 am'],
-  ['Uploader', 'Margaret Callahan'],
-  ['Camera', 'Sony A7R V'],
-  ['Focal length', '85mm'],
-  ['Exposure', '1/500s · f/2.8 · ISO 200'],
-  ['Location', '42.3541° N, 71.0695° W'],
-  ['Area', 'Boston Public Garden Lagoon'],
+  ['Uploader', photo.uploader],
+  ['Date', photo.date],
 ]
 
 const AI_TAGS = ['blue-hour', 'pedal-boat', 'tourist-attraction']
@@ -18,7 +15,7 @@ const SHARE_LINK = 'https://fpg-photos.org/share/img-2024-4821'
 
 export default function ReviewQueue() {
   const photo = PHOTOS[0]
-  const [tags, setTags] = useState(['swan-boats', 'water', 'morning-light', 'seasonal', 'lagoon', 'reflections'])
+  const [tags, setTags] = useState(photo.tags)
   const [accepted, setAccepted] = useState<string[]>([])
   const [confirmed, setConfirmed] = useState(false)
   const [isPublic, setIsPublic] = useState(false)
@@ -46,7 +43,7 @@ export default function ReviewQueue() {
       <aside className="review-panel">
         <div className="review-section">
           <h2 className="review-title">{photo.title}</h2>
-          <p className="review-file">IMG_2024_4821.jpg · 4.2 MB</p>
+          <p className="review-file">{photo.unsplash}</p>
         </div>
 
         <div className="review-section">
