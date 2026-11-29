@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import './styles/public_portal.css'
 import TagChip from './components/TagChip'
-import { PHOTOS, PUBLIC_TAGS, PUBLIC_TAG_FILTERS, unsplashUrl } from './data/mock_data'
+import { PUBLIC_TAGS, PUBLIC_TAG_FILTERS, unsplashUrl, type Photo } from './data/mock_data'
 import type { Navigate } from './navigation'
 
 // Public Browse: search + friendly filters over confirmed photos only.
-export default function PublicPortal({ onNavigate }: { onNavigate: Navigate }) {
+export default function PublicPortal({ allPhotos, onNavigate }: { allPhotos: Photo[]; onNavigate: Navigate }) {
   const [search, setSearch] = useState('')
   const [activeFilter, setActiveFilter] = useState<string | null>(null)
 
   const query = search.trim().toLowerCase()
-  const photos = PHOTOS.filter(photo => {
+  const photos = allPhotos.filter(photo => {
     if (!photo.confirmed) return false
 
     const text = [photo.title, photo.uploader, photo.date, ...photo.tags]
@@ -18,7 +18,10 @@ export default function PublicPortal({ onNavigate }: { onNavigate: Navigate }) {
       .replaceAll('-', ' ')
       .toLowerCase()
     const matchesSearch = !query || text.includes(query)
-    const matchesFilter = !activeFilter || PUBLIC_TAG_FILTERS[activeFilter].some(t => photo.tags.includes(t))
+    const norm = (s: string) => s.toLowerCase().replaceAll(' ', '-')
+    const photoTags = photo.tags.map(norm)
+    const matchesFilter =
+      !activeFilter || PUBLIC_TAG_FILTERS[activeFilter].some(t => photoTags.includes(norm(t)))
 
     return matchesSearch && matchesFilter
   })

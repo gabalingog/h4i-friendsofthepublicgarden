@@ -19,7 +19,8 @@ export type Collection = {
 }
 
 export const PHOTOS: Photo[] = [
-  { id: 1, title: 'PG, spring, swanboats and spring tree blooms', uploader: 'TRIAL: Elizabeth Jordan', date: '2017-04-28', tags: ['Trees', 'Parks', 'Spring', 'Swan Boats', 'Flowers', 'Public Garden', 'Swan Boat Landing'], unsplash: 'PG, spring, swanboats and spring tree blooms.jpg', confirmed: true },
+  { id: 1, title: 'PG, spring, swanboats and spring tree blooms', uploader: 'TRIAL: Elizabeth Jordan', date: '2017-04-28', tags: ['Trees', 'Parks', 'Spring', 'Swan Boats', 'Flowers', 'Public Garden', 'Swan Boat Landing'], unsplash: 'PG, spring, swanboats and spring tree blooms.jpg', confirmed: false },
+  { id: 2, title: 'BC, Boston Massacre - Crispus Attucks Monument vertical 2', uploader: 'TRIAL: Caroline Philips-Ricari', date: '2014-09-15', tags: ['Boston Common', 'Trees', 'Parks', 'Statue', 'Boston Massacre Memorial'], unsplash: 'BC, Boston Massacre - Crispus Attucks Monument vertical 2.jpg', confirmed: false },
 ]
 
 export const COLLECTIONS: Collection[] = [

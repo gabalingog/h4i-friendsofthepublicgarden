@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import './styles/staff_browse.css'
 import TagChip from './components/TagChip'
-import { ALL_TAGS, PHOTOS, unsplashUrl } from './data/mock_data'
+import { ALL_TAGS, unsplashUrl, type Photo } from './data/mock_data'
 import type { Navigate } from './navigation'
 
 type StatusFilter = 'all' | 'confirmed' | 'unreviewed'
 
 // Staff Browse: every photo (confirmed or not), with status + multi-tag filters.
-export default function StaffBrowse({ onNavigate }: { onNavigate: Navigate }) {
+export default function StaffBrowse({ allPhotos, onNavigate }: { allPhotos: Photo[]; onNavigate: Navigate }) {
   const [search, setSearch] = useState('')
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [status, setStatus] = useState<StatusFilter>('all')
@@ -16,7 +16,7 @@ export default function StaffBrowse({ onNavigate }: { onNavigate: Navigate }) {
     setSelectedTags(prev => (prev.includes(t) ? prev.filter(x => x !== t) : [...prev, t]))
 
   const query = search.trim().toLowerCase()
-  const photos = PHOTOS.filter(p => {
+  const photos = allPhotos.filter(p => {
     const text = [p.title, p.uploader, ...p.tags].join(' ').replaceAll('-', ' ').toLowerCase()
     const matchesSearch = !query || text.includes(query)
     const matchesTags = selectedTags.length === 0 || selectedTags.some(t => p.tags.includes(t))
@@ -24,7 +24,7 @@ export default function StaffBrowse({ onNavigate }: { onNavigate: Navigate }) {
     return matchesSearch && matchesTags && matchesStatus
   })
 
-  const awaitingReview = PHOTOS.filter(p => !p.confirmed).length
+  const awaitingReview = allPhotos.filter(p => !p.confirmed).length
 
   return (
     <div className="staff-browse">

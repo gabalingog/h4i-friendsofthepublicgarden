@@ -258,3 +258,26 @@
   margin-bottom: 2px;
   font-weight: 700;
 }
+
+/* Back button on the detail view */
+.review-preview {
+  position: relative;
+}
+
+.review-back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--cream);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.review-back:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
