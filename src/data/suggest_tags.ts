@@ -25,7 +25,7 @@ export const KEYWORD_RULES: { pattern: RegExp; tags: string[] }[] = [
   { pattern: /\b(winter|snow)\b/i, tags: ['Winter'] },
   { pattern: /\bsnow/i, tags: ['Snow'] },
   { pattern: /\bswan ?boats?\b/i, tags: ['Swan Boats'] },
-  { pattern: /\b(statue|monument|memorial)s?\b/i, tags: ['Statue'] },
+  { pattern: /\b(statue|sculpture|monument|memorial)s?\b/i, tags: ['Statue'] },
   { pattern: /\bfountains?\b/i, tags: ['Fountain'] },
   { pattern: /\b(trees?|foliage|shrubbery)\b/i, tags: ['Trees'] },
   { pattern: /\bfoliage\b/i, tags: ['Foliage'] },
@@ -34,6 +34,7 @@ export const KEYWORD_RULES: { pattern: RegExp; tags: string[] }[] = [
   { pattern: /\bbandstand\b/i, tags: ['Parkman Bandstand'] },
   { pattern: /\bwashington\b/i, tags: ['George Washington Statue'] },
   { pattern: /\bcollins\b/i, tags: ['Patrick Collins Memorial'] },
+  { pattern: /\bhamilton\b/i, tags: ['Alexander Hamilton Statue'] },
 ]
 
 // A photo has at most one tag from each group, so never suggest a second one.

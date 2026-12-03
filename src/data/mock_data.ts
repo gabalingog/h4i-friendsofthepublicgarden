@@ -26,6 +26,10 @@ export const PHOTOS: Photo[] = [
   { id: 4, title: 'CAM, fall, Collins memorial wide view', uploader: 'TRIAL: David Okafor', date: '2019-11-03', tags: ['Commonwealth Avenue Mall', 'Trees', 'Parks', 'Autumn', 'Statue', 'Patrick Collins Memorial'], unsplash: 'CAM, fall, Collins memorial wide view.jpg', confirmed: false },
   { id: 5, title: 'PG, summer, Boy with Bird fountain and tropicals', uploader: 'TRIAL: Elizabeth Jordan', date: '2016-07-14', tags: ['Public Garden', 'Summer', 'Flowers', 'Fountain', 'Statue', 'Boy and Bird Fountain'], unsplash: 'PG, summer, Boy with Bird fountain and tropicals.jpg', confirmed: false },
   { id: 6, title: 'PG, winter, snow and George Washington and shrubbery', uploader: 'TRIAL: Caroline Philips-Ricari', date: '2015-02-09', tags: ['Public Garden', 'Winter', 'Snow', 'Statue', 'Trees', 'George Washington Statue'], unsplash: 'PG, winter, snow and George Washington and shrubbery.jpg', confirmed: false },
+  { id: 7, title: 'BC, fall, Bandstand with foliage 1', uploader: 'TRIAL: Margaret Chen', date: '2018-10-22', tags: ['Boston Common', 'Trees', 'Parks', 'Autumn', 'Foliage', 'Parkman Bandstand'], unsplash: 'BC, fall, Bandstand with foliage 1.jpg', confirmed: false },
+  { id: 8, title: 'BC, fall, turf work, lime', uploader: 'TRIAL: David Okafor', date: '2019-11-19', tags: ['Boston Common', 'Parks', 'Autumn', 'Trees', 'Turf Work', 'Lawn Lime', 'Maintenance'], unsplash: 'BC, fall, turf work, lime.jpg', confirmed: false },
+  { id: 9, title: 'CAM, fall, Hamilton sculpture wide view', uploader: 'TRIAL: Caroline Philips-Ricari', date: '2019-10-30', tags: ['Commonwealth Avenue Mall', 'Trees', 'Parks', 'Autumn', 'Statue', 'Alexander Hamilton Statue'], unsplash: 'CAM, fall, Hamilton sculpture wide view.jpg', confirmed: false },
+  { id: 10, title: 'BC, summer, athletic activities at parade ground', uploader: 'TRIAL: Margaret Chen', date: '2019-08-24', tags: ['Boston Common', 'Summer', 'Parks', 'Trees', 'People', 'Athletic Activities', 'Parade Ground'], unsplash: 'BC, summer, athletic activities at parade ground.jpg', confirmed: false },
 ]
 
 export const COLLECTIONS: Collection[] = [
