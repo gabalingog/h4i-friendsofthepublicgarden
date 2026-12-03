@@ -2,10 +2,16 @@ import { useState } from 'react'
 import './styles/public_portal.css'
 import PhotoDetail from './components/PhotoDetail'
 import PhotoMasonry from './components/PhotoMasonry'
-import { filterTags, normTag, type Photo } from './data/mock_data'
+import { filterTags, normTag, type NewPhotoRequest, type Photo } from './data/mock_data'
 
 // Public Browse: search + friendly filters over confirmed photos only.
-export default function PublicPortal({ allPhotos }: { allPhotos: Photo[] }) {
+export default function PublicPortal({
+  allPhotos,
+  onRequest,
+}: {
+  allPhotos: Photo[]
+  onRequest: (request: NewPhotoRequest) => void
+}) {
   const [search, setSearch] = useState('')
   const [activeFilter, setActiveFilter] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<number | null>(null)
@@ -26,7 +32,7 @@ export default function PublicPortal({ allPhotos }: { allPhotos: Photo[] }) {
     return matchesSearch && matchesFilter
   })
 
-  // Clicking a photo opens the same view staff get, read-only, with a Download button.
+  // Clicking a photo opens the same view staff get, read-only, with a Request button.
   const selected = allPhotos.find(p => p.id === selectedId && p.confirmed)
   if (selected) {
     return (
@@ -37,6 +43,7 @@ export default function PublicPortal({ allPhotos }: { allPhotos: Photo[] }) {
         mode="public"
         backLabel="Back to browse"
         onBack={() => setSelectedId(null)}
+        onRequest={onRequest}
       />
     )
   }
@@ -93,7 +100,7 @@ export default function PublicPortal({ allPhotos }: { allPhotos: Photo[] }) {
       </p>
 
       {/* Masonry-style grid */}
-      <PhotoMasonry photos={photos} onOpen={setSelectedId} />
+      <PhotoMasonry photos={photos} onOpen={setSelectedId} onRequest={onRequest} />
 
       {photos.length === 0 ? (
         <div className="empty-state">

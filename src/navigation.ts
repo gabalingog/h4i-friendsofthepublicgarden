@@ -8,10 +8,11 @@ export type View =
   | 'upload'
   | 'review-queue'
   | 'staff-collections'
+  | 'staff-requests'
 
 export type Navigate = (view: View) => void
 
-const STAFF_VIEWS: View[] = ['staff-dashboard', 'upload', 'review-queue', 'staff-collections']
+const STAFF_VIEWS: View[] = ['staff-dashboard', 'upload', 'review-queue', 'staff-collections', 'staff-requests']
 
 export function isStaffView(view: View) {
   return STAFF_VIEWS.includes(view)

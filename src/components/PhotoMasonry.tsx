@@ -1,20 +1,29 @@
+import { useState } from 'react'
 import '../styles/photo_masonry.css'
 import TagChip from './TagChip'
-import { photoSrc, type Photo } from '../data/mock_data'
+import RequestForm from './RequestForm'
+import { photoSrc, type NewPhotoRequest, type Photo } from '../data/mock_data'
 
-// Masonry grid of photos: title, tags and a Download button show on hover.
+// Masonry grid of photos: title, tags and (public) a Request button show on hover.
 // Clicking (or Enter/Space) opens the photo. Used by public Browse and Collections.
 export default function PhotoMasonry({
   photos,
   onOpen,
+  onRequest,
   showStatus = false,
 }: {
   photos: Photo[]
   onOpen: (id: number) => void
+  onRequest?: (request: NewPhotoRequest) => void // public: show a Request button
   showStatus?: boolean // staff: mark photos still awaiting review
 }) {
+  const [requesting, setRequesting] = useState<Photo | null>(null)
+
   return (
     <div className="masonry">
+      {requesting && onRequest && (
+        <RequestForm photo={requesting} onSubmit={onRequest} onClose={() => setRequesting(null)} />
+      )}
       {photos.map(photo => (
         <div
           key={photo.id}
@@ -39,14 +48,18 @@ export default function PhotoMasonry({
                   <TagChip key={t} label={t} variant="public" />
                 ))}
               </div>
-              <a
-                href={photoSrc(photo)}
-                download={photo.unsplash}
-                className="download-btn"
-                onClick={e => e.stopPropagation()}
-              >
-                ↓ Download
-              </a>
+              {onRequest && (
+                <button
+                  className="card-request-btn"
+                  onClick={e => {
+                    e.stopPropagation()
+                    setRequesting(photo)
+                  }}
+                  onKeyDown={e => e.stopPropagation()}
+                >
+                  ✉ Request
+                </button>
+              )}
             </div>
           </div>
         </div>

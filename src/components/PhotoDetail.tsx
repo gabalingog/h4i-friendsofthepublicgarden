@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import '../styles/review_queue.css'
 import TagChip from './TagChip'
-import { photoSrc, type Photo } from '../data/mock_data'
+import RequestForm from './RequestForm'
+import { photoSrc, type NewPhotoRequest, type Photo } from '../data/mock_data'
 import { suggestTags, SUGGESTER_NAME } from '../data/suggest_tags'
 import { scoreTags, AUTO_PUBLISH_THRESHOLD } from '../data/tag_confidence'
 
@@ -10,7 +11,7 @@ const SHARE_LINK = 'https://fpg-photos.org/share/'
 // Full-page view of one photo, shared by every place a photo can be opened.
 //   staff  – the review interface: edit tags, AI suggestions, confirm, share link
 //            (Review Queue and staff Browse)
-//   public – the same layout, read-only, with a Download button instead (public Browse)
+//   public – the same layout, read-only, with Request buttons instead (public Browse, Collections)
 export default function PhotoDetail({
   photo,
   allPhotos,
@@ -18,6 +19,7 @@ export default function PhotoDetail({
   backLabel,
   onBack,
   onConfirm,
+  onRequest,
 }: {
   photo: Photo
   allPhotos: Photo[]
@@ -25,12 +27,14 @@ export default function PhotoDetail({
   backLabel: string
   onBack: () => void
   onConfirm?: (tags: string[]) => void
+  onRequest?: (request: NewPhotoRequest) => void // public: request a copy of the photo
 }) {
   const staff = mode === 'staff'
   const [tags, setTags] = useState(photo.tags)
   // Computed once per photo, so accepted suggestions stay visible (marked as added).
   const [suggestions] = useState(() => suggestTags(photo, allPhotos))
   const [isPublic, setIsPublic] = useState(false)
+  const [requesting, setRequesting] = useState(false)
 
   // Re-scored as staff edit tags, so they can see when the tags line up with the name.
   const confidence = scoreTags({ ...photo, tags })
@@ -66,7 +70,15 @@ export default function PhotoDetail({
         <div className="review-image-wrap">
           <img src={photoSrc(photo)} alt={photo.title} className="review-image" />
           {staff && <span className="review-status">{photo.confirmed ? 'Published' : 'Pending Review'}</span>}
+          {!staff && onRequest && (
+            <button className="review-request" onClick={() => setRequesting(true)}>
+              ✉ Request
+            </button>
+          )}
         </div>
+        {requesting && onRequest && (
+          <RequestForm photo={photo} onSubmit={onRequest} onClose={() => setRequesting(false)} />
+        )}
       </div>
 
       {/* Metadata panel */}
@@ -147,11 +159,11 @@ export default function PhotoDetail({
         )}
 
         {/* Actions */}
-        {!staff && (
+        {!staff && onRequest && (
           <div className="review-actions">
-            <a href={photoSrc(photo)} download={photo.unsplash} className="review-confirm review-download">
-              ↓ Download photo
-            </a>
+            <button className="review-confirm" onClick={() => setRequesting(true)}>
+              ✉ Request this photo
+            </button>
           </div>
         )}
         {staff && (

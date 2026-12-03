@@ -3,7 +3,8 @@ import './styles/collections.css'
 import './styles/staff_browse.css'
 import PhotoDetail from './components/PhotoDetail'
 import PhotoMasonry from './components/PhotoMasonry'
-import { COLLECTIONS, collectionPhotos, locationCode, photoSrc, type Photo } from './data/mock_data'
+import RequestForm from './components/RequestForm'
+import { COLLECTIONS, collectionPhotos, locationCode, photoSrc, type NewPhotoRequest, type Photo } from './data/mock_data'
 
 const newestFirst = (a: Photo, b: Photo) => b.date.localeCompare(a.date)
 
@@ -13,19 +14,22 @@ export default function Collections({
   photos,
   staff,
   onConfirm,
+  onRequest,
 }: {
   photos: Photo[]
   staff: boolean
   onConfirm?: (id: number, tags: string[]) => void
+  onRequest?: (request: NewPhotoRequest) => void // public only
 }) {
   const [selectedCode, setSelectedCode] = useState<string | null>(null)
   const [openPhotoId, setOpenPhotoId] = useState<number | null>(null)
+  const [requestingFeatured, setRequestingFeatured] = useState(false)
 
   const visible = (staff ? photos : photos.filter(p => p.confirmed)).slice().sort(newestFirst)
   const selected = COLLECTIONS.find(c => c.code === selectedCode)
 
   // One photo, opened from a collection: staff get the review interface, the public the
-  // read-only view with Download (same as each portal's Browse page).
+  // read-only view with Request (same as each portal's Browse page).
   const openPhoto = selected && visible.find(p => p.id === openPhotoId)
   if (selected && openPhoto) {
     return (
@@ -40,6 +44,7 @@ export default function Collections({
           onConfirm?.(openPhoto.id, tags)
           setOpenPhotoId(null)
         }}
+        onRequest={staff ? undefined : onRequest}
       />
     )
   }
@@ -60,7 +65,12 @@ export default function Collections({
         </div>
 
         <div className="collections-photos">
-          <PhotoMasonry photos={inCollection} onOpen={setOpenPhotoId} showStatus={staff} />
+          <PhotoMasonry
+            photos={inCollection}
+            onOpen={setOpenPhotoId}
+            onRequest={staff ? undefined : onRequest}
+            showStatus={staff}
+          />
         </div>
         {inCollection.length === 0 && <p className="sb-empty">No photos in this collection yet.</p>}
       </div>
@@ -106,6 +116,10 @@ export default function Collections({
         })}
       </div>
 
+      {requestingFeatured && featured && onRequest && (
+        <RequestForm photo={featured} onSubmit={onRequest} onClose={() => setRequestingFeatured(false)} />
+      )}
+
       {/* Featured photo: the newest one in any collection */}
       {featured && featuredCollection && (
         <div className="featured-wrap">
@@ -116,11 +130,13 @@ export default function Collections({
                 <p className="featured-label">Latest addition · {featuredCollection.name}</p>
                 <h2 className="featured-title">{featured.title}</h2>
                 <p className="featured-text">
-                  Taken {featured.date}. Free to download for press and educational use.
+                  Taken {featured.date}. Available for press and educational use on request.
                 </p>
-                <a href={photoSrc(featured)} download={featured.unsplash} className="featured-btn">
-                  ↓ Download this photo
-                </a>
+                {!staff && onRequest && (
+                  <button className="featured-btn" onClick={() => setRequestingFeatured(true)}>
+                    ✉ Request this photo
+                  </button>
+                )}
               </div>
             </div>
           </div>

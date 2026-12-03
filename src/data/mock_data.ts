@@ -74,3 +74,36 @@ export function tagsInUse(photos: Photo[]): string[] {
 
 // The filters on both Browse pages: the top tags across all photos.
 export const filterTags = (photos: Photo[]) => tagsInUse(photos).slice(0, FILTER_TAG_COUNT)
+
+// ---------- Photo requests ----------
+// Members of the public asking for a copy of a photo. Fake people (example.com addresses);
+// replace with real data once the backend exists.
+
+export type RequestStatus = 'pending' | 'approved' | 'declined'
+export const REQUEST_USES = ['Press', 'Education', 'Personal', 'Commercial', 'Other'] as const
+export type RequestUse = (typeof REQUEST_USES)[number]
+
+export type PhotoRequest = {
+  id: number
+  photoId: number
+  name: string
+  email: string
+  organization: string
+  use: RequestUse
+  message: string
+  date: string // YYYY-MM-DD
+  status: RequestStatus
+}
+
+// What the public request form collects; the rest is filled in when it's submitted.
+export type NewPhotoRequest = Pick<PhotoRequest, 'photoId' | 'name' | 'email' | 'organization' | 'use' | 'message'>
+
+export const PHOTO_REQUESTS: PhotoRequest[] = [
+  { id: 1, photoId: 1, name: 'Jamie Rivera', email: 'jamie.rivera@example.com', organization: 'Back Bay Gazette', use: 'Press', message: 'We are running a spring feature on the Swan Boats and would love to use this image with credit to the Friends.', date: '2026-11-28', status: 'pending' },
+  { id: 2, photoId: 7, name: 'Priya Natarajan', email: 'p.natarajan@example.com', organization: 'Eliot Elementary School', use: 'Education', message: 'For a 4th-grade unit on Boston parks — printed handouts only.', date: '2026-11-27', status: 'pending' },
+  { id: 3, photoId: 6, name: 'Tom Becker', email: 'tbecker@example.com', organization: '', use: 'Personal', message: 'Proposed to my wife by the Washington statue in the snow. Would love a print for our wall!', date: '2026-11-25', status: 'pending' },
+  { id: 4, photoId: 9, name: 'Alicia Moreau', email: 'alicia@example.com', organization: 'Moreau Design Studio', use: 'Commercial', message: 'Considering this for the cover of a local walking-tour brochure. Happy to discuss licensing.', date: '2026-11-22', status: 'pending' },
+  { id: 5, photoId: 2, name: 'Dr. Samuel Okoye', email: 's.okoye@example.com', organization: 'Northeastern History Dept.', use: 'Education', message: 'Lecture slides on the Boston Massacre and its memorials.', date: '2026-11-18', status: 'approved' },
+  { id: 6, photoId: 3, name: 'Hannah Lee', email: 'hannah.lee@example.com', organization: 'Boston Weekend Guide', use: 'Press', message: 'Fall foliage roundup article.', date: '2026-11-12', status: 'approved' },
+  { id: 7, photoId: 10, name: 'Marcus Webb', email: 'mwebb@example.com', organization: 'Webb Fitness', use: 'Commercial', message: 'Want to use in an ad for our outdoor bootcamp classes.', date: '2026-11-09', status: 'declined' },
+]

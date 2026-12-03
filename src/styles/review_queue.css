@@ -34,6 +34,26 @@
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
 }
 
+/* Public: request a copy, on the photo's bottom-right corner */
+.review-request {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  background-color: var(--sage);
+  color: var(--forest);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.15s;
+}
+
+.review-request:hover {
+  opacity: 0.9;
+}
+
 .review-status {
   position: absolute;
   top: 12px;
@@ -189,12 +209,6 @@
 
 .review-confirm:hover {
   opacity: 0.9;
-}
-
-.review-download {
-  display: block;
-  text-align: center;
-  text-decoration: none;
 }
 
 .review-confirm.confirmed {

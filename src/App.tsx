@@ -7,7 +7,8 @@ import Collections from './collections'
 import Upload from './upload'
 import ReviewQueue from './review_queue'
 import StaffBrowse from './staff_browse'
-import { PHOTOS, type Photo } from './data/mock_data'
+import Requests from './requests'
+import { PHOTOS, PHOTO_REQUESTS, type NewPhotoRequest, type Photo, type RequestStatus } from './data/mock_data'
 import { applyAutoPublish } from './data/tag_confidence'
 import { isStaffView, type View } from './navigation'
 
@@ -29,23 +30,40 @@ export default function App() {
     })
   const reviewCount = photos.filter(p => !p.confirmed).length
 
+  // Photo requests: public "Request" submissions land here for staff to approve or decline.
+  const [requests, setRequests] = useState(PHOTO_REQUESTS)
+  const addRequest = (request: NewPhotoRequest) =>
+    setRequests(prev => [
+      ...prev,
+      {
+        ...request,
+        id: Math.max(0, ...prev.map(r => r.id)) + 1,
+        date: new Date().toISOString().slice(0, 10),
+        status: 'pending',
+      },
+    ])
+  const setRequestStatus = (id: number, status: RequestStatus) =>
+    setRequests(prev => prev.map(r => (r.id === id ? { ...r, status } : r)))
+  const requestCount = requests.filter(r => r.status === 'pending').length
+
   return (
     <div className="app">
       <Header staff={staff} currentView={view} onNavigate={setView} />
 
       <div className="app-body">
-        {staff && <StaffSidebar active={view} onNavigate={setView} reviewCount={reviewCount} />}
+        {staff && <StaffSidebar active={view} onNavigate={setView} reviewCount={reviewCount} requestCount={requestCount} />}
 
         <main className="app-main">
           {/* Public portal */}
-          {view === 'browse' && <PublicPortal allPhotos={photos} />}
-          {view === 'collections' && <Collections photos={photos} staff={false} />}
+          {view === 'browse' && <PublicPortal allPhotos={photos} onRequest={addRequest} />}
+          {view === 'collections' && <Collections photos={photos} staff={false} onRequest={addRequest} />}
 
           {/* Staff portal */}
           {view === 'staff-dashboard' && <StaffBrowse allPhotos={photos} onConfirm={confirmPhoto} onNavigate={setView} />}
           {view === 'upload' && <Upload photos={photos} onUpload={addPhotos} onNavigate={setView} />}
           {view === 'review-queue' && <ReviewQueue photos={photos} onConfirm={confirmPhoto} />}
           {view === 'staff-collections' && <Collections photos={photos} staff onConfirm={confirmPhoto} />}
+          {view === 'staff-requests' && <Requests requests={requests} photos={photos} onSetStatus={setRequestStatus} />}
         </main>
       </div>
     </div>
