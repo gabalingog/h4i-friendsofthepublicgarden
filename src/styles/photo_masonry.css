@@ -1,17 +1,18 @@
-/* ---------- Photo masonry grid (public Browse + Collections) ---------- */
+/* ---------- Photo grid (public Browse + Collections) ---------- */
+/* Always rows of three, with same-size tiles so the rows line up. */
 .masonry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
   padding: 24px;
-  columns: 3 280px;
-  column-gap: 16px;
 }
 
 .masonry-item {
   position: relative;
-  margin-bottom: 16px;
+  aspect-ratio: 4 / 3;
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
-  break-inside: avoid;
   border: 1px solid var(--border);
   outline: none;
 }
@@ -23,6 +24,8 @@
 
 .masonry-image {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
   background-color: var(--cream-mid);
   transition: transform 0.2s;
 }

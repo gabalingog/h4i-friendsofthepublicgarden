@@ -4,6 +4,11 @@ import PhotoDetail from './components/PhotoDetail'
 import PhotoMasonry from './components/PhotoMasonry'
 import { filterTags, normTag, type NewPhotoRequest, type Photo } from './data/mock_data'
 
+// Photos per row, and rows shown at first / added by each "Load more photos".
+const PER_ROW = 3
+const ROWS_PER_PAGE = 3
+const PAGE_SIZE = PER_ROW * ROWS_PER_PAGE
+
 // Public Browse: search + friendly filters over confirmed photos only.
 export default function PublicPortal({
   allPhotos,
@@ -15,6 +20,16 @@ export default function PublicPortal({
   const [search, setSearch] = useState('')
   const [activeFilter, setActiveFilter] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<number | null>(null)
+  const [shownCount, setShownCount] = useState(PAGE_SIZE)
+  // A new search or filter starts again from the first three rows.
+  const updateSearch = (value: string) => {
+    setSearch(value)
+    setShownCount(PAGE_SIZE)
+  }
+  const updateFilter = (tag: string | null) => {
+    setActiveFilter(tag)
+    setShownCount(PAGE_SIZE)
+  }
 
   const query = search.trim().toLowerCase()
   const photos = allPhotos.filter(photo => {
@@ -49,8 +64,8 @@ export default function PublicPortal({
   }
 
   const clearFilters = () => {
-    setActiveFilter(null)
-    setSearch('')
+    updateFilter(null)
+    updateSearch('')
   }
 
   return (
@@ -69,7 +84,7 @@ export default function PublicPortal({
             type="text"
             placeholder="Search photos — try 'swan boats' or 'bandstand'…"
             value={search}
-            onChange={e => setSearch(e.target.value)}
+            onChange={e => updateSearch(e.target.value)}
             className="search-input"
           />
         </div>
@@ -81,7 +96,7 @@ export default function PublicPortal({
         {filterTags(allPhotos).map(tag => (
           <button
             key={tag}
-            onClick={() => setActiveFilter(activeFilter === tag ? null : tag)}
+            onClick={() => updateFilter(activeFilter === tag ? null : tag)}
             aria-pressed={activeFilter === tag}
             className={activeFilter === tag ? 'chip active' : 'chip'}
           >
@@ -99,8 +114,8 @@ export default function PublicPortal({
         <strong>{photos.length}</strong> {photos.length === 1 ? 'photo' : 'photos'} found
       </p>
 
-      {/* Masonry-style grid */}
-      <PhotoMasonry photos={photos} onOpen={setSelectedId} onRequest={onRequest} />
+      {/* Grid, three per row: the first three rows, then three more per "Load more" */}
+      <PhotoMasonry photos={photos.slice(0, shownCount)} onOpen={setSelectedId} onRequest={onRequest} />
 
       {photos.length === 0 ? (
         <div className="empty-state">
@@ -110,9 +125,13 @@ export default function PublicPortal({
           </button>
         </div>
       ) : (
-        <div className="load-more">
-          <button className="load-more-btn">Load more photos</button>
-        </div>
+        shownCount < photos.length && (
+          <div className="load-more">
+            <button className="load-more-btn" onClick={() => setShownCount(n => n + PAGE_SIZE)}>
+              Load more photos
+            </button>
+          </div>
+        )
       )}
     </div>
   )
