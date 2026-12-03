@@ -70,6 +70,20 @@
   background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 50%);
 }
 
+.collection-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-brand-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  background-color: var(--forest-mid);
+  color: #fff;
+}
+
 .collection-count {
   position: absolute;
   bottom: 12px;
@@ -80,6 +94,22 @@
   font-weight: 700;
   background-color: rgba(255, 255, 255, 0.9);
   color: var(--forest);
+}
+
+.collections-back {
+  display: block;
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  color: var(--green-text);
+  cursor: pointer;
+}
+
+.collections-photos {
+  padding: 0 8px; /* + the grid's own 24px = the header's 32px */
 }
 
 .collection-body {
@@ -106,7 +136,7 @@
   margin-top: 12px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--forest-mid);
+  color: var(--green-text);
 }
 
 .collection-arrow {
@@ -165,7 +195,9 @@
 }
 
 .featured-btn {
+  display: inline-block;
   margin-top: 16px;
+  text-decoration: none;
   padding: 8px 20px;
   border-radius: 8px;
   font-size: 14px;

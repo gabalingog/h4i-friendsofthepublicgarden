@@ -21,26 +21,35 @@
 }
 
 .brand-logo {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  overflow: hidden;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 700;
-  background-color: var(--sage);
-  color: var(--forest);
+  background-color: #fff;
+}
+
+/* The image is a 16:9 PNG with white space around the round badge: cover-crop to the
+   badge and scale up slightly so the circle fills the round frame. */
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
 }
 
 .brand-name {
-  font-family: var(--font-display);
-  font-size: 15px;
+  font-family: var(--font-brand-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   line-height: 1.2;
   color: var(--parchment);
 }
 
 .brand-sub {
+  font-family: var(--font-brand-sans);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -57,8 +66,7 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 8px 24px;
+  gap: 6px;
   overflow-x: auto;
 }
 

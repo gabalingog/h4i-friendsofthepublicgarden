@@ -1,15 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Mulish:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Mulish:wght@400;500;600;700&family=EB+Garamond:wght@500;600&family=Montserrat:wght@500;600&display=swap');
 
 /* ---------- Theme (shared by every page) ---------- */
 :root {
   --font-display: 'DM Serif Display', Georgia, serif;
   --font-sans: 'Mulish', system-ui, sans-serif;
+  /* Matches the Friends of the Public Garden logo: Garamond-style serif caps for the name,
+     geometric sans for the small "OF THE" line. */
+  --font-brand-serif: 'EB Garamond', Garamond, Georgia, serif;
+  --font-brand-sans: 'Montserrat', system-ui, sans-serif;
 
-  --forest: #1f3d17;
-  --forest-mid: #2f5d22;
-  --forest-light: #4a8230;
-  --sage: #8ab56b;
-  --sage-light: #c5dbb3;
+  /* Greens are all built from the logo's green (#4d9c2a, sampled from the logo PNG). */
+  --logo-green: #4d9c2a;
+  --forest: #224413; /* dark shade of the logo green: header, primary buttons */
+  --forest-mid: var(--logo-green); /* accents: active states, borders, toggles, progress */
+  --forest-light: var(--logo-green);
+  --green-text: #3b7a20; /* logo green darkened so small text stays readable on cream */
+  --sage: #87c76b; /* tint of the logo green */
+  --sage-light: #cce7c0;
   --moss: #4b5d3a;
   --taupe: #8a8274;
   --ink: #1c2218;

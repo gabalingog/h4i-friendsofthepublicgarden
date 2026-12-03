@@ -9,23 +9,27 @@
 /* Photo preview */
 .review-preview {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: 64px 24px 24px; /* top room for the Back button */
   background-color: var(--ink);
 }
 
+/* Shrinks to the image so the status badge sits on the photo's corner. */
 .review-image-wrap {
   position: relative;
-  width: 100%;
-  max-width: 672px;
+  display: inline-block;
+  max-width: 100%;
 }
 
+/* As large as the screen allows, whole photo shown (no cropping). */
 .review-image {
-  width: 100%;
-  max-height: 70vh;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  object-fit: contain;
   border-radius: 12px;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
 }
@@ -142,8 +146,8 @@
   border-radius: 999px;
   font-size: 9px;
   font-weight: 700;
-  background-color: rgba(74, 130, 48, 0.15);
-  color: var(--forest-mid);
+  background-color: rgba(77, 156, 42, 0.15);
+  color: var(--green-text);
 }
 
 .review-ai-tag {
@@ -185,6 +189,12 @@
 
 .review-confirm:hover {
   opacity: 0.9;
+}
+
+.review-download {
+  display: block;
+  text-align: center;
+  text-decoration: none;
 }
 
 .review-confirm.confirmed {
@@ -248,8 +258,8 @@
   border-radius: 8px;
   font-size: 10px;
   word-break: break-all;
-  background-color: rgba(74, 130, 48, 0.08);
-  color: var(--forest-mid);
+  background-color: rgba(77, 156, 42, 0.08);
+  color: var(--green-text);
   border: 1px solid var(--sage-light);
 }
 

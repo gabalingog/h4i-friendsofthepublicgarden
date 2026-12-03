@@ -13,8 +13,8 @@
 }
 
 .tag-chip.ai {
-  background-color: rgba(74, 130, 48, 0.15);
-  color: var(--forest-mid);
+  background-color: rgba(77, 156, 42, 0.15);
+  color: var(--green-text);
   border-color: transparent;
 }
 

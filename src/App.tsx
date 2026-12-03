@@ -7,8 +7,8 @@ import Collections from './collections'
 import Upload from './upload'
 import ReviewQueue from './review_queue'
 import StaffBrowse from './staff_browse'
-import ComingSoon from './coming_soon'
-import { PHOTOS } from './data/mock_data'
+import { PHOTOS, type Photo } from './data/mock_data'
+import { applyAutoPublish } from './data/tag_confidence'
 import { isStaffView, type View } from './navigation'
 
 // App shell: shared header, staff sidebar on staff pages, and simple state-based page switching.
@@ -17,9 +17,16 @@ export default function App() {
   const staff = isStaffView(view)
 
   // Photos live in state so confirming one in the Review Queue updates every page.
-  const [photos, setPhotos] = useState(PHOTOS)
+  // Photos whose tags agree with their name are published straight away; the rest wait for review.
+  const [photos, setPhotos] = useState(() => applyAutoPublish(PHOTOS))
   const confirmPhoto = (id: number, tags: string[]) =>
     setPhotos(prev => prev.map(p => (p.id === id ? { ...p, tags, confirmed: true } : p)))
+  // New uploads get the next ids and go through the same auto-publish check.
+  const addPhotos = (newPhotos: Omit<Photo, 'id'>[]) =>
+    setPhotos(prev => {
+      const nextId = Math.max(0, ...prev.map(p => p.id)) + 1
+      return [...prev, ...applyAutoPublish(newPhotos.map((p, i) => ({ ...p, id: nextId + i })))]
+    })
   const reviewCount = photos.filter(p => !p.confirmed).length
 
   return (
@@ -31,17 +38,14 @@ export default function App() {
 
         <main className="app-main">
           {/* Public portal */}
-          {view === 'browse' && <PublicPortal allPhotos={photos} onNavigate={setView} />}
-          {view === 'collections' && <Collections onNavigate={setView} />}
-          {view === 'submit' && <ComingSoon title="Submit Photos" />}
-          {view === 'request' && <ComingSoon title="Request a Photo" />}
+          {view === 'browse' && <PublicPortal allPhotos={photos} />}
+          {view === 'collections' && <Collections photos={photos} staff={false} />}
 
           {/* Staff portal */}
-          {view === 'staff-dashboard' && <StaffBrowse allPhotos={photos} onNavigate={setView} />}
-          {view === 'upload' && <Upload />}
+          {view === 'staff-dashboard' && <StaffBrowse allPhotos={photos} onConfirm={confirmPhoto} onNavigate={setView} />}
+          {view === 'upload' && <Upload photos={photos} onUpload={addPhotos} onNavigate={setView} />}
           {view === 'review-queue' && <ReviewQueue photos={photos} onConfirm={confirmPhoto} />}
-          {view === 'staff-collections' && <Collections onNavigate={setView} />}
-          {view === 'staff-requests' && <ComingSoon title="Photo Requests" />}
+          {view === 'staff-collections' && <Collections photos={photos} staff onConfirm={confirmPhoto} />}
         </main>
       </div>
     </div>

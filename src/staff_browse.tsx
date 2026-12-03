@@ -1,13 +1,23 @@
 import { useState } from 'react'
 import './styles/staff_browse.css'
 import TagChip from './components/TagChip'
-import { ALL_TAGS, unsplashUrl, type Photo } from './data/mock_data'
+import PhotoDetail from './components/PhotoDetail'
+import { filterTags, normTag, photoSrc, type Photo } from './data/mock_data'
 import type { Navigate } from './navigation'
 
 type StatusFilter = 'all' | 'confirmed' | 'unreviewed'
 
 // Staff Browse: every photo (confirmed or not), with status + multi-tag filters.
-export default function StaffBrowse({ allPhotos, onNavigate }: { allPhotos: Photo[]; onNavigate: Navigate }) {
+export default function StaffBrowse({
+  allPhotos,
+  onConfirm,
+  onNavigate,
+}: {
+  allPhotos: Photo[]
+  onConfirm: (id: number, tags: string[]) => void
+  onNavigate: Navigate
+}) {
+  const [selectedId, setSelectedId] = useState<number | null>(null)
   const [search, setSearch] = useState('')
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [status, setStatus] = useState<StatusFilter>('all')
@@ -19,12 +29,32 @@ export default function StaffBrowse({ allPhotos, onNavigate }: { allPhotos: Phot
   const photos = allPhotos.filter(p => {
     const text = [p.title, p.uploader, ...p.tags].join(' ').replaceAll('-', ' ').toLowerCase()
     const matchesSearch = !query || text.includes(query)
-    const matchesTags = selectedTags.length === 0 || selectedTags.some(t => p.tags.includes(t))
+    const photoTags = p.tags.map(normTag)
+    const matchesTags = selectedTags.length === 0 || selectedTags.some(t => photoTags.includes(normTag(t)))
     const matchesStatus = status === 'all' || (status === 'confirmed' ? p.confirmed : !p.confirmed)
     return matchesSearch && matchesTags && matchesStatus
   })
 
   const awaitingReview = allPhotos.filter(p => !p.confirmed).length
+
+  // Clicking a photo opens the same review interface as the Review Queue, but stays on Browse.
+  const selected = allPhotos.find(p => p.id === selectedId)
+  if (selected) {
+    return (
+      <PhotoDetail
+        key={selected.id}
+        photo={selected}
+        allPhotos={allPhotos}
+        mode="staff"
+        backLabel="Back to browse"
+        onBack={() => setSelectedId(null)}
+        onConfirm={tags => {
+          onConfirm(selected.id, tags)
+          setSelectedId(null)
+        }}
+      />
+    )
+  }
 
   return (
     <div className="staff-browse">
@@ -62,7 +92,7 @@ export default function StaffBrowse({ allPhotos, onNavigate }: { allPhotos: Phot
 
         {/* Tag filter row */}
         <div className="sb-tags">
-          {ALL_TAGS.slice(0, 12).map(tag => (
+          {filterTags(allPhotos).map(tag => (
             <button
               key={tag}
               onClick={() => toggleTag(tag)}
@@ -86,9 +116,9 @@ export default function StaffBrowse({ allPhotos, onNavigate }: { allPhotos: Phot
       {/* Photo grid */}
       <div className="sb-grid">
         {photos.map(photo => (
-          <button key={photo.id} className="sb-card" onClick={() => onNavigate('review-queue')}>
+          <button key={photo.id} className="sb-card" onClick={() => setSelectedId(photo.id)}>
             <div className="sb-card-image-wrap">
-              <img src={unsplashUrl(photo.unsplash, 400, 300)} alt={photo.title} className="sb-card-image" />
+              <img src={photoSrc(photo)} alt={photo.title} className="sb-card-image" />
               {!photo.confirmed && <span className="sb-badge">Needs Review</span>}
               <div className="sb-card-shade" />
             </div>

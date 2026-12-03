@@ -144,6 +144,12 @@
 }
 
 .sb-card {
+  /* Cards are <button>s, which centre their content vertically; stack it from the top
+     instead so the image fills the top of the card with no gap around it. */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   padding: 0;
   text-align: left;
   border-radius: 12px;
@@ -200,7 +206,9 @@
 }
 
 .sb-card-body {
+  flex: 1;
   padding: 10px;
+  background-color: var(--parchment);
 }
 
 .sb-card-title {

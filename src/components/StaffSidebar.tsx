@@ -2,13 +2,11 @@ import '../styles/staff_sidebar.css'
 import type { Navigate, View } from '../navigation'
 
 // The Review Queue badge comes from the real count of unconfirmed photos.
-// The Requests badge is still hardcoded until there's real data.
-const ITEMS: { label: string; view: View; icon: string; badge?: number }[] = [
+const ITEMS: { label: string; view: View; icon: string }[] = [
   { label: 'Browse', view: 'staff-dashboard', icon: '⊞' },
   { label: 'Upload', view: 'upload', icon: '↑' },
   { label: 'Review Queue', view: 'review-queue', icon: '◎' },
   { label: 'Collections', view: 'staff-collections', icon: '⊟' },
-  { label: 'Requests', view: 'staff-requests', icon: '✉', badge: 7 },
 ]
 
 export default function StaffSidebar({
@@ -31,8 +29,8 @@ export default function StaffSidebar({
       </div>
 
       <nav className="sidebar-nav">
-        {ITEMS.map(({ label, view, icon, badge: fixedBadge }) => {
-          const badge = view === 'review-queue' ? reviewCount : fixedBadge
+        {ITEMS.map(({ label, view, icon }) => {
+          const badge = view === 'review-queue' ? reviewCount : undefined
           return (
             <button
               key={view}

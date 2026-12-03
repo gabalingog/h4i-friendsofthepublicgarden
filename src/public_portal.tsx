@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import './styles/public_portal.css'
-import TagChip from './components/TagChip'
-import { PUBLIC_TAGS, PUBLIC_TAG_FILTERS, unsplashUrl, type Photo } from './data/mock_data'
-import type { Navigate } from './navigation'
+import PhotoDetail from './components/PhotoDetail'
+import PhotoMasonry from './components/PhotoMasonry'
+import { filterTags, normTag, type Photo } from './data/mock_data'
 
 // Public Browse: search + friendly filters over confirmed photos only.
-export default function PublicPortal({ allPhotos, onNavigate }: { allPhotos: Photo[]; onNavigate: Navigate }) {
+export default function PublicPortal({ allPhotos }: { allPhotos: Photo[] }) {
   const [search, setSearch] = useState('')
   const [activeFilter, setActiveFilter] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<number | null>(null)
 
   const query = search.trim().toLowerCase()
   const photos = allPhotos.filter(photo => {
@@ -18,13 +19,27 @@ export default function PublicPortal({ allPhotos, onNavigate }: { allPhotos: Pho
       .replaceAll('-', ' ')
       .toLowerCase()
     const matchesSearch = !query || text.includes(query)
-    const norm = (s: string) => s.toLowerCase().replaceAll(' ', '-')
-    const photoTags = photo.tags.map(norm)
+    const photoTags = photo.tags.map(normTag)
     const matchesFilter =
-      !activeFilter || PUBLIC_TAG_FILTERS[activeFilter].some(t => photoTags.includes(norm(t)))
+      !activeFilter || photoTags.includes(normTag(activeFilter))
 
     return matchesSearch && matchesFilter
   })
+
+  // Clicking a photo opens the same view staff get, read-only, with a Download button.
+  const selected = allPhotos.find(p => p.id === selectedId && p.confirmed)
+  if (selected) {
+    return (
+      <PhotoDetail
+        key={selected.id}
+        photo={selected}
+        allPhotos={allPhotos}
+        mode="public"
+        backLabel="Back to browse"
+        onBack={() => setSelectedId(null)}
+      />
+    )
+  }
 
   const clearFilters = () => {
     setActiveFilter(null)
@@ -36,18 +51,16 @@ export default function PublicPortal({ allPhotos, onNavigate }: { allPhotos: Pho
       {/* Hero */}
       <section className="hero">
         <h1 className="hero-title">
-          Boston Public Garden
-          <br />
-          <em>Photo Archive</em>
+          <img src="/photos/logo/logo%20with%20title.png" alt="Friends of the Public Garden" className="hero-logo" />
         </h1>
-        <p className="hero-text">
-          Over 1,200 photographs spanning a century of the Garden's history — free to browse, available for press and educational use.
-        </p>
+        {/* <p className="hero-text">
+        As one of the oldest parks advocacy groups in the nation, we are essential partners with the City of Boston in the mission to renew, care, and advocate for the Boston Common, Public Garden, and Commonwealth Avenue Mall. 
+        </p> */}
         <div className="search">
           <span className="search-icon">🔍</span>
           <input
             type="text"
-            placeholder="Search photos — try 'swan boats' or 'tulips'…"
+            placeholder="Search photos — try 'swan boats' or 'bandstand'…"
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="search-input"
@@ -58,7 +71,7 @@ export default function PublicPortal({ allPhotos, onNavigate }: { allPhotos: Pho
       {/* Filters */}
       <div className="filters">
         <span className="filters-label">Filter:</span>
-        {PUBLIC_TAGS.map(tag => (
+        {filterTags(allPhotos).map(tag => (
           <button
             key={tag}
             onClick={() => setActiveFilter(activeFilter === tag ? null : tag)}
@@ -80,30 +93,7 @@ export default function PublicPortal({ allPhotos, onNavigate }: { allPhotos: Pho
       </p>
 
       {/* Masonry-style grid */}
-      <div className="masonry">
-        {photos.map((photo, i) => (
-          <div key={photo.id} className="masonry-item" tabIndex={0}>
-            <img
-              src={unsplashUrl(photo.unsplash, 500, i % 3 === 0 ? 400 : 280)}
-              alt={photo.title}
-              className="masonry-image"
-            />
-            <div className="masonry-overlay">
-              <p className="masonry-title">{photo.title}</p>
-              <div className="masonry-footer">
-                <div className="masonry-tags">
-                  {photo.tags.slice(0, 2).map(t => (
-                    <TagChip key={t} label={t} variant="public" />
-                  ))}
-                </div>
-                <button className="request-btn" onClick={() => onNavigate('request')}>
-                  Request
-                </button>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <PhotoMasonry photos={photos} onOpen={setSelectedId} />
 
       {photos.length === 0 ? (
         <div className="empty-state">

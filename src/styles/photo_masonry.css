@@ -1,0 +1,96 @@
+/* ---------- Photo masonry grid (public Browse + Collections) ---------- */
+.masonry {
+  padding: 24px;
+  columns: 3 280px;
+  column-gap: 16px;
+}
+
+.masonry-item {
+  position: relative;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  break-inside: avoid;
+  border: 1px solid var(--border);
+  outline: none;
+}
+
+.masonry-item:focus-visible {
+  border-color: var(--forest-mid);
+  box-shadow: 0 0 0 2px var(--forest-mid);
+}
+
+.masonry-image {
+  width: 100%;
+  background-color: var(--cream-mid);
+  transition: transform 0.2s;
+}
+
+.masonry-item:hover .masonry-image {
+  transform: scale(1.02);
+}
+
+/* Title, tags and Download button appear on hover (or keyboard focus). */
+.masonry-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.masonry-item:hover .masonry-overlay,
+.masonry-item:focus-within .masonry-overlay {
+  opacity: 1;
+}
+
+.masonry-title {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.masonry-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.masonry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.download-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border: none;
+  background-color: var(--sage);
+  color: var(--forest);
+}
+
+/* Staff-only "Needs Review" badge */
+.masonry-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: #f5a623;
+  color: #3d2800;
+}

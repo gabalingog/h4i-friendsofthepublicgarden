@@ -25,8 +25,19 @@
   font-style: italic;
 }
 
+/* 16:9 PNG with a white background: crop the side margins and blend the white into
+   the parchment hero background. */
+.hero-logo {
+  display: block;
+  width: 260px;
+  height: 210px;
+  margin: 0 auto;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
 .hero-text {
-  max-width: 448px;
+  max-width: 750px;
   margin: 0 auto 24px;
   font-size: 14px;
   line-height: 1.5;
@@ -109,7 +120,7 @@
   cursor: pointer;
   background: none;
   border: none;
-  color: var(--forest-mid);
+  color: var(--green-text);
 }
 
 /* ---------- Results ---------- */
@@ -124,87 +135,6 @@
 }
 
 /* ---------- Masonry grid ---------- */
-.masonry {
-  padding: 24px;
-  columns: 3 280px;
-  column-gap: 16px;
-}
-
-.masonry-item {
-  position: relative;
-  margin-bottom: 16px;
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
-  break-inside: avoid;
-  border: 1px solid var(--border);
-  outline: none;
-}
-
-.masonry-item:focus-visible {
-  border-color: var(--forest-mid);
-  box-shadow: 0 0 0 2px var(--forest-mid);
-}
-
-.masonry-image {
-  width: 100%;
-  background-color: var(--cream-mid);
-  transition: transform 0.2s;
-}
-
-.masonry-item:hover .masonry-image {
-  transform: scale(1.02);
-}
-
-/* Title, tags and Request button appear on hover (or keyboard focus). */
-.masonry-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 12px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.masonry-item:hover .masonry-overlay,
-.masonry-item:focus-within .masonry-overlay {
-  opacity: 1;
-}
-
-.masonry-title {
-  margin-bottom: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: #fff;
-}
-
-.masonry-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.masonry-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.request-btn {
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  border: none;
-  background-color: var(--sage);
-  color: var(--forest);
-}
-
 /* ---------- Empty state / load more ---------- */
 .empty-state {
   padding: 0 24px 48px;
